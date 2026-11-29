@@ -89,6 +89,18 @@ GlobalExceptionHandler: {timestamp, status, error, message, path}.
   distinto al backend, por lo que necesita CORS: dashboard.cors.allowed-origin en
   application.properties (default http://localhost:5173, override vía DASHBOARD_CORS_ALLOWED_ORIGIN).
 
+## Flujo de trabajo con Claude (planificar primero)
+1. Funcionalidad nueva -> skill `feature-planning`: especificación (`requirements-analyst`) ->
+   validación -> arquitectura y diagramas Mermaid (`architect`) -> prototipo si hay dudas
+   (`prototyper`) -> plan aprobado. Nada de código de producción antes de la aprobación.
+2. Cada cambio en su rama: `feature/`, `refactor/`, `critical/` o `docs/` (skill `git-workflow`;
+   la rama principal es `master`).
+3. Endpoints nuevos o cambiados -> skills `new-endpoint` y `api-contract` (DTO, controlador y
+   `dashboard/src/types/api.ts` en el mismo PR).
+4. Tests con el subagente `tester`; revisión antes del PR con `mejoras`; refactorizaciones con `clean-code`.
+- Documentación: `docs/specs/` (especificaciones), `docs/architecture/` (diseño y diagramas),
+  `docs/adr/` (decisiones). Prototipos desechables en `prototypes/`.
+
 ## Convenciones backend
 - Inyección por constructor, nunca @Autowired en campos.
 - Usar SLF4J (Logger) para logs, nunca System.out.
