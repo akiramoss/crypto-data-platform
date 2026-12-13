@@ -1,6 +1,10 @@
-# 🚀 Crypto Data Platform
+# Crypto Data Platform
 
-A scalable **data engineering project** built with **Spring Boot**, designed to ingest, process, and store cryptocurrency market data using a real API — with a React dashboard to visualize it.
+[![CI](https://github.com/akiramoss/crypto-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/akiramoss/crypto-data-platform/actions/workflows/ci.yml)
+
+An end-to-end **data ingestion pipeline** built with **Spring Boot**: it pulls cryptocurrency market data from the CoinGecko API every 5 minutes, stores raw and processed NDJSON files plus a deduplicated MySQL table, exposes the results through a REST API, and visualizes them in a React dashboard. Everything runs with one `docker-compose up`.
+
+<!-- TODO: add a dashboard screenshot here, e.g. ![Dashboard](docs/img/dashboard.png) -->
 
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?logo=springboot&logoColor=white)
@@ -139,7 +143,7 @@ sequenceDiagram
 ## 1. Build the project
 
 ```bash
-.\mvnw clean package -DskipTests
+./mvnw clean package -DskipTests   # Windows: .\mvnw clean package -DskipTests
 ```
 
 ## 2. Configure credentials (optional)
@@ -350,18 +354,7 @@ builds fast — tests are expected to be run separately via `./mvnw test`.
 * File-based raw data storage
 * Interactive React dashboard: latest prices, price history chart, ranking
 * Dockerized environment (backend + MySQL + dashboard, one `docker-compose up`)
-* Clean architecture (layered)
-
----
-
-# 🧠 What You Learn From This Project
-
-* Building a data ingestion pipeline
-* Working with external APIs
-* DTO → Entity mapping
-* Handling persistence with JPA
-* Using Docker for real environments
-* Structuring scalable backend systems
+* Layered architecture (controller → service → repository)
 
 ---
 
@@ -382,14 +375,3 @@ builds fast — tests are expected to be run separately via `./mvnw test`.
   dashboard end-to-end (bounded REST endpoints, React/Vite/TypeScript frontend, Docker/nginx
   integration) and several backend fixes and refactors; see the commit history
   (`Co-Authored-By: Claude Sonnet 5`) for specifics.
-
----
-
-# 🏁 Final Status
-
-```text
-PRODUCTION-READY BASE PROJECT ✅
-```
----
-
-👉 Ready to extend into a real data platform 🚀
